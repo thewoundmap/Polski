@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polski</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Polski">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#050d24">
+
+<meta name="claude:search" content="Application pour apprendre le polonais depuis le français, construite sur les méthodes de mémorisation validées par la recherche : rappel actif, répétition espacée, reconnaissance puis production, mots dits à voix haute. Chaque mot s'affiche en polonais, en français et avec une prononciation à la française, avec une voix polonaise. Séance du jour, leçons qui se débloquent, écriture de mémoire, conversations, entraînement de l'oreille, sur un fond bleu nuit profond en dégradé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#07122e;--card:#10285e;--grad:radial-gradient(130% 100% at 50% 25%,#21489c 0%,#122d69 50%,#0a1a42 100%);--soft:#ffffff14;--ink:#f2f5ff;--mut:#aebbe0;--blue:#93b2ff;--red:#ff6d77;--line:#ffffff24;--ok:#4ad187;--cob:#2357d8}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 0%,#1d4297 0%,#0f2560 40%,#081638 75%,#050d24 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#050d24;color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:22px 0 28px;color:#fff}
+.focus .hero{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0;font-weight:800}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#ffffff1a;border:1px solid #ffffff22;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.big{background:#fff;color:#121726;border-radius:28px;padding:22px 20px 18px;max-width:560px;margin:0 auto;box-shadow:0 24px 60px #0009;text-align:center;position:relative}
+.flag{position:absolute;left:20px;top:20px;width:40px;height:26px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #d6d9e2}
+.flag::after{content:"";position:absolute;inset:50% 0 0;background:#dc143c}
+.big small{display:block;color:#5a6278;font-size:13px;margin-bottom:4px}
+.big .pl{font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1.08;margin:8px 0 6px}
+.big .fr{font-size:clamp(20px,5vw,26px);font-weight:700;color:#2357d8;line-height:1.15}
+.big .ph{font-size:clamp(21px,5.4vw,28px);font-weight:800;color:#d62b3a;margin-top:6px;line-height:1.15;min-height:1em}
+.pill{display:inline-block;margin:14px auto 0;background:#f1f3f8;border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700}
+.pill b{color:#121726}.pill i{font-style:normal;color:#2357d8}.pill em{font-style:normal;color:#d62b3a}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:46px;border:0;border-radius:14px;padding:10px 18px;font-weight:700;background:var(--soft);color:var(--ink)}
+.btn.red{background:#d62b3a;color:#fff}.btn.blue{background:#2357d8;color:#fff}.btn.ok{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.big .btn{background:#eef2fd;color:#17348f}.big .btn.red{background:#d62b3a;color:#fff}
+.legend{max-width:560px;margin:16px auto 0;font-size:14px;text-align:center;color:var(--mut)}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <h1>Polski, pas à pas</h1>
+   <div class="stats"><span class="stat" id="sxp">0 XP</span><span class="stat" id="sstreak">Série : 0 j</span><span class="stat" id="swords">0 mot</span></div>
+  </div>
+  <div class="big" id="wod">
+   <span class="flag" aria-hidden="true"></span>
+   <small id="wodLabel">Mot du jour</small>
+   <div class="pl" id="wodPl">Dzień dobry</div>
+   <div class="fr" id="wodFr">Bonjour</div>
+   <div class="ph" id="wodPh">DJIÈGN DO-breu</div>
+   <span class="pill"><b>Polski</b> · <i>Français</i> · <em>Prononciation</em></span>
+   <div class="row">
+    <button class="btn red" id="wodSay">Écouter</button>
+    <button class="btn" id="wodNext">Jeszcze jeden</button>
+   </div>
+  </div>
+  <p class="legend">MAJUSCULES = syllabe accentuée · « ch » comme chat · « j » comme jour · « ou » comme fou · « eu » = le y polonais, un « i » sombre</p>
+ </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:#081638f2;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding-block:8px}
+.tabs button{min-height:46px;border:0;background:none;border-radius:12px;font-weight:600;font-size:14px;color:var(--mut);padding:4px}
+.tabs button[aria-selected=true]{background:var(--cob);color:#fff}
+.slow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 4px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;background:var(--soft);border:0;border-radius:99px;padding:6px 14px;font-weight:600;color:var(--ink)}
+.sw span{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:.2s}
+.sw span::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-pressed=true] span{background:#d62b3a}.sw[aria-pressed=true] span::after{left:16px}
+#note{display:none;background:#fff4d6;color:#5a4400;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:10px}
+</style>
+<nav class="tabs" aria-label="Sections">
+ <div class="wrap" role="tablist">
+  <button role="tab" id="t-today" data-tab="today" aria-selected="true">Aujourd'hui</button>
+  <button role="tab" id="t-talk" data-tab="talk" aria-selected="false">Pratiquer</button>
+  <button role="tab" id="t-sounds" data-tab="sounds" aria-selected="false">Les sons</button>
+  <button role="tab" id="t-words" data-tab="words" aria-selected="false">Mes mots</button>
+ </div>
+</nav>
+
+<style>
+main{padding-bottom:60px}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.1;margin:22px 0 6px;font-weight:800}
+h3{font-size:19px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 16px}
+.plan{background:radial-gradient(130% 100% at 50% 20%,#2d5fd0 0%,#1a3d94 55%,#102866 100%);color:#fff;border-radius:24px;padding:18px;margin-top:16px;border:1px solid #ffffff2e;box-shadow:0 18px 40px #0007}
+.plan h2{margin:0 0 12px;color:#fff}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid #ffffff26}
+.step:first-of-type{border-top:0}
+.step i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#ffffff26}
+.step.done i{background:var(--ok)}.step.now i{background:#d62b3a}
+.step b{display:block;line-height:1.25}.step small{color:#cfdcff;font-size:14px}
+.plan .btn{width:100%;margin-top:12px;font-size:17px;min-height:54px}
+.plan .ghost{background:none;color:#cfdcff;font-weight:600;margin-top:2px;min-height:44px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--soft);border-radius:18px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-weight:800}.kpi small{color:var(--mut);font-size:13px}
+.kpi.r b{color:var(--red)}.kpi.g b{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;text-align:start;background:var(--grad);border:1px solid var(--line);border-radius:20px;padding:14px;min-height:84px;box-shadow:0 10px 26px #0005}
+.lc .n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:var(--cob);box-shadow:inset 0 0 0 4px #4a6ddb,inset 0 0 0 7px #fff3}
+.lc.done .n{background:var(--ok);box-shadow:none}.lc.next{border:2px solid #d62b3a}.lc.next .n{background:#d62b3a;box-shadow:none}
+.lc:disabled{opacity:.5;cursor:default}.lc:disabled .n{background:var(--mut);box-shadow:none}
+.lc b{display:block;font-size:17px;line-height:1.2}.lc small{color:var(--mut);font-size:14px;display:block}
+.back{border:0;background:none;color:var(--blue);font-weight:700;padding:14px 0 0;min-height:44px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:8px 0 18px}
+.wc{display:block;width:100%;text-align:start;background:var(--grad);box-shadow:0 8px 22px #0005;border:1px solid var(--line);border-radius:18px;padding:14px 50px 14px 16px;position:relative}
+.wc .pl{font-weight:800;font-size:20px;line-height:1.2}.wc .fr{color:var(--blue);font-weight:600}.wc .ph{color:var(--red);font-weight:700}
+.wc::after{content:"";position:absolute;right:14px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--soft) no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d62b3a' d='M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E")}
+.str{display:flex;gap:3px;margin-top:6px}.str i{width:18px;height:6px;border-radius:9px;background:var(--soft)}.str i.y{background:var(--ok)}
+.wc .due{font-size:13px;color:var(--mut)}
+.sticky{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#060f2ae6 35%);display:flex;gap:10px;flex-wrap:wrap}
+.sticky .btn{flex:1 1 140px}
+.tip{background:var(--soft);border-radius:16px;padding:12px 14px;font-size:15px;margin:10px 0}
+details{background:var(--soft);border-radius:18px;padding:4px 16px;margin-top:22px}
+summary{font-weight:700;min-height:48px;display:flex;align-items:center;cursor:pointer}
+details li{margin-bottom:8px}details li b{color:var(--red)}
+.src{font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap" id="app"></main>
+<div class="wrap"><p id="note"></p></div>
+
+<style>
+.bar{height:8px;border-radius:9px;background:var(--soft);margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:#d62b3a;border-radius:9px;transition:width .3s}
+.phase{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.q{background:var(--grad);box-shadow:0 14px 34px #0006;border:1px solid var(--line);border-radius:24px;padding:22px 18px;text-align:center;margin:12px 0 14px}
+.q small{color:var(--mut);font-size:14px;display:block}
+.q .ask{font-size:clamp(26px,7vw,38px);font-weight:800;line-height:1.1;margin:8px 0}
+.q .ask.fr{color:var(--blue)}
+.q .ph{color:var(--red);font-weight:800;font-size:20px;min-height:1.2em}
+.q .sol{font-size:26px;font-weight:800;margin-top:6px}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;border:2px solid var(--line);background:#ffffff10;border-radius:16px;padding:10px 14px;font-weight:700;font-size:17px;text-align:start}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 200px;font:600 18px Poppins,system-ui,sans-serif;min-height:54px;border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:#ffffff12;color:var(--ink)}
+.hint{font-weight:800;letter-spacing:.08em;color:var(--blue);font-size:20px;min-height:1.4em;margin:4px 0}
+.fb{border-radius:18px;padding:14px;margin:10px 0;font-weight:600}
+.fb.y{background:color-mix(in srgb,var(--ok) 16%,var(--card))}.fb.n{background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.score{font-size:60px;font-weight:800;line-height:1;color:var(--red)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.bub{max-width:86%;border-radius:20px;padding:12px 14px;border:0;text-align:start;background:var(--soft)}
+.bub.me{align-self:flex-end;background:var(--cob);color:#fff}
+.bub .who{font-size:13px;opacity:.75}.bub .pl{font-weight:800;font-size:19px;line-height:1.25}
+.bub .ph{color:var(--red);font-weight:700;font-size:15px}.bub.me .ph{color:#ffc3c7}
+.bub .fr{color:var(--blue);font-size:15px}.bub.me .fr{color:#cfdcff}
+.want{background:#ffffff0d;border:2px dashed var(--line);border-radius:18px;padding:12px 14px;margin:6px 0 10px}
+.want small{color:var(--mut)}.want b{display:block;color:var(--blue);font-size:17px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.snd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.sc{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:var(--grad);border:1px solid var(--line);border-radius:18px;padding:12px}
+.sc .l{font-size:24px;font-weight:800;color:#fff;background:var(--cob);border-radius:14px;min-height:60px;display:grid;place-items:center;text-align:center;line-height:1.1;padding:4px}
+.sc b{display:block}.sc .ex{font-size:15px}.sc .ex span{color:var(--red);font-weight:700}
+.ear{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ear .opt{text-align:center;font-size:26px;min-height:80px}
+</style>
+
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{--ink:#efe7d6;--mut:#a7afc6;--blue:#a9c1ff;--red:#ff8085;--gold:#cfae6a;--line:#cfae6a30;--soft:#ffffff0d;--card:#0b1a3d;--grad:radial-gradient(120% 95% at 50% 22%,#152d63 0%,#0b1b42 48%,#050c22 100%);--ok:#62cf96}
+body{font-family:Jost,system-ui,sans-serif;background:#02060f}
+body::before{background:radial-gradient(110% 55% at 50% -8%,#1b377a 0%,#0c1c46 36%,#060f2a 66%,#02060f 100%)}
+h1,h2,h3,.big .pl,.q .ask,.q .sol,.score,.plan h2,.kpi b,.lc b,.wc .pl,.bub .pl{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+.top h1{font-size:clamp(32px,7.5vw,44px);color:var(--ink);font-weight:600}
+h2{font-size:clamp(30px,6.5vw,40px);font-weight:600}h3{font-size:26px;font-weight:600;color:var(--gold)}
+.lc b{font-size:21px}.wc .pl{font-size:24px}.bub .pl{font-size:22px}.q .ask{font-size:clamp(32px,8vw,46px)}.q .sol{font-size:32px}
+.stat{background:transparent;border:1px solid var(--line);color:var(--gold);font-weight:500}
+.big{background:linear-gradient(180deg,#fcf9f2,#f0e8d8);border:1px solid #cfae6a;box-shadow:0 30px 80px #000d,inset 0 0 0 7px #fcf9f2,inset 0 0 0 8px #cfae6a80}
+.big .pl{color:#0a1633;font-size:clamp(38px,10vw,56px);font-weight:700}
+.big .fr{color:#2a4fb8;font-weight:600}.big .ph{color:#b3202e;font-weight:700}
+.big .fr::before{content:"";display:block;width:64px;height:1px;background:#cfae6a;margin:2px auto 10px}
+.big small{color:#7a7460}.pill{background:#0a16330a;border:1px solid #cfae6a55}
+.btn{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600;letter-spacing:.02em}
+.btn.red,.big .btn.red{background:linear-gradient(180deg,#c42a3c,#871424);border:1px solid #e27a8455;color:#fff6ea;box-shadow:0 10px 24px #87142466}
+.btn.blue{background:linear-gradient(180deg,#1c3a86,#0f2257);border:1px solid #cfae6a88;color:var(--ink)}
+.btn.ok{background:linear-gradient(180deg,#d8b874,#a6833d);color:#0a1633;border:0}
+.big .btn{background:transparent;border:1px solid #0a163333;color:#0a1633}
+.legend{color:var(--mut)}
+.tabs{background:#030915f2;border-bottom:1px solid var(--line)}
+.tabs button{color:var(--mut);font-weight:500}
+.tabs button[aria-selected=true]{background:transparent;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+.plan{background:var(--grad);border:1px solid #cfae6a66;box-shadow:0 24px 60px #000b}
+.plan h2{color:var(--ink)}
+.step{border-top-color:var(--line)}
+.step i{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.step.done i{background:var(--gold);color:#0a1633}
+.step.now i{background:#b3202e;border-color:#b3202e;color:#fff}
+.step small{color:var(--mut)}.plan .ghost{color:var(--mut);border:0}
+.kpi{background:var(--grad);border:1px solid var(--line)}.kpi b{color:var(--gold);font-size:38px}.kpi.r b{color:var(--red)}.kpi.g b{color:var(--ok)}
+.lc,.wc,.q,.sc{border:1px solid var(--line);box-shadow:0 18px 44px #0009}
+.lc .n{background:transparent;border:1px solid var(--gold);color:var(--gold);box-shadow:none;font:600 26px "Cormorant Garamond",serif}
+.lc.done .n{background:var(--gold);color:#0a1633}
+.lc.next{border:1px solid #c42a3c}.lc.next .n{background:#b3202e;border-color:#b3202e;color:#fff}
+.lc:disabled .n{background:transparent;color:var(--mut);border-color:#ffffff2a}
+.back{color:var(--gold)}
+.opt{background:#ffffff08;border:1px solid var(--line);font-weight:500}
+.bar{background:#ffffff12;height:4px}.bar i{background:linear-gradient(90deg,#a6833d,#e2c37f)}
+.phase b{color:var(--gold);font-weight:500}
+.str i{background:#ffffff14}.str i.y{background:var(--gold)}
+.sw[aria-pressed=true] span{background:#b3202e}
+.bub{background:#ffffff0b;border:1px solid var(--line)}.bub.me{background:linear-gradient(180deg,#1c3a86,#0f2257);border:1px solid #cfae6a66}
+.sc .l{background:transparent;border:1px solid var(--gold);color:var(--gold);font:700 28px "Cormorant Garamond",serif}
+details{background:var(--grad);border:1px solid var(--line)}details li b{color:var(--gold)}summary{color:var(--gold)}
+.tip,.kpi{border:1px solid var(--line)}.tip{background:#ffffff09}
+.ans input{background:#ffffff09;border:1px solid var(--line);font-family:Jost,system-ui,sans-serif}
+.hint{color:var(--gold)}.score{color:var(--gold);font-size:64px}
+.kpi b,.score{font-family:Jost,system-ui,sans-serif;font-weight:500;font-variant-numeric:lining-nums}.kpi b{font-size:32px}.lc .n{font-family:Jost,system-ui,sans-serif;font-size:20px;font-weight:500}
+.fb.y{background:#62cf961f}.fb.n{background:#ff80851a}
+.want{border:1px dashed #cfae6a55}
+#note{background:#ffffff0b;color:var(--ink);border:1px solid var(--line)}
+.sticky{background:linear-gradient(transparent,#030915eb 35%)}
+</style>
+
+<script>
+{
+const L=[
+{t:'Dire bonjour',s:'Saluer, remercier, s\'excuser',w:[
+['Dzień dobry','Bonjour','DJIÈGN DO-breu'],['Dobry wieczór','Bonsoir','DO-breu VIÈ-tchour'],['Cześć','Salut','TCHÈCHTCH'],['Do widzenia','Au revoir','do vi-DZÈ-gna'],['Na razie','À plus','na RA-jiè'],['Dobranoc','Bonne nuit','do-BRA-nots'],['Dziękuję','Merci','djièn-KOU-yè'],['Proszę','S\'il te plaît / Je t\'en prie','PRO-chè'],['Przepraszam','Pardon / Excusez-moi','pchè-PRA-cham'],['Tak','Oui','TAK'],['Nie','Non','GNÈ'],['Nie ma za co','De rien','gnè ma ZA tso']]},
+{t:'Se présenter',s:'Ton prénom, d\'où tu viens, où tu vis',w:[
+['Mam na imię Yo','Je m\'appelle Yo','mam na I-myè yo'],['Jak masz na imię?','Comment tu t\'appelles ?','yak mach na I-myè'],['Miło mi','Enchanté','MI-wo mi'],['Jak się masz?','Comment ça va ?','yak chiè MACH'],['Dobrze, dziękuję','Bien, merci','DOB-jè, djièn-KOU-yè'],['A ty?','Et toi ?','a TEU'],['Jestem Francuzem','Je suis français','YÈS-tèm fran-TSOU-zèm'],['Jestem z Francji','Je viens de France','YÈS-tèm s FRAN-tsyi'],['Mieszkam w Panamie','J\'habite au Panama','MIÈCH-kam f pa-NA-miè'],['Będę mieszkać w Polsce','Je vais vivre en Pologne','BÈN-dè MIÈCH-katch f POL-stsè']]},
+{t:'Mots de survie',s:'Quand tu ne comprends pas',w:[
+['Nie rozumiem','Je ne comprends pas','gnè ro-ZOU-myèm'],['Proszę mówić wolniej','Plus lentement, s\'il vous plaît','PRO-chè MOU-vitch VOL-gnèy'],['Proszę powtórzyć','Pouvez-vous répéter ?','PRO-chè pof-TOU-jeutch'],['Co to znaczy?','Qu\'est-ce que ça veut dire ?','TSO to ZNA-tcheu'],['Jak jest … po polsku?','Comment dit-on … en polonais ?','yak YÈST … po POL-skou'],['Mówię trochę po polsku','Je parle un peu polonais','MOU-vyè TRO-hè po POL-skou'],['Mówisz po angielsku?','Tu parles anglais ?','MOU-vich po an-GUIÈL-skou'],['Nie wiem','Je ne sais pas','gnè VIÈM'],['Gdzie jest toaleta?','Où sont les toilettes ?','GDJIÈ yèst to-a-LÈ-ta'],['Pomocy!','À l\'aide !','po-MO-tseu'],['Chwileczkę','Un instant','hfi-LÈTCH-kè']]},
+{t:'Compter',s:'De 1 à 10, puis 20 et 100',w:[
+['jeden','un','YÈ-dèn'],['dwa','deux','DVA'],['trzy','trois','TCHEU'],['cztery','quatre','TCHTÈ-reu'],['pięć','cinq','PYÈNTCH'],['sześć','six','CHÈCHTCH'],['siedem','sept','CHIÈ-dèm'],['osiem','huit','O-chièm'],['dziewięć','neuf','DJIÈ-vyèntch'],['dziesięć','dix','DJIÈ-chièntch'],['dwadzieścia','vingt','dva-DJIÈCH-tchia'],['sto','cent','STO']]},
+{t:'Au café',s:'Commander, payer, trinquer',w:[
+['Poproszę kawę','Un café, s\'il vous plaît','po-PRO-chè KA-vè'],['Herbatę','Un thé','hèr-BA-tè'],['Wodę','De l\'eau','VO-dè'],['Piwo','Une bière','PI-vo'],['Z mlekiem','Avec du lait','z MLÈ-kyèm'],['Menu, proszę','La carte, s\'il vous plaît','MÈ-nou, PRO-chè'],['Rachunek, proszę','L\'addition, s\'il vous plaît','ra-HOU-nèk, PRO-chè'],['Smacznego!','Bon appétit !','smatch-NÈ-go'],['Pyszne!','C\'est délicieux !','PEUCH-nè'],['Na zdrowie!','Santé !','na ZDRO-vyè'],['Płacę kartą','Je paie par carte','PWA-tsè KAR-ton']]},
+{t:'En ville',s:'Prix, directions, transports',w:[
+['Ile to kosztuje?','Combien ça coûte ?','I-lè to koch-TOU-yè'],['Gdzie jest…?','Où est… ?','GDJIÈ yèst'],['Dworzec','La gare','DVO-jèts'],['Przystanek','L\'arrêt de bus','pcheu-STA-nèk'],['Bilet','Le billet','BI-lèt'],['W lewo','À gauche','v LÈ-vo'],['W prawo','À droite','f PRA-vo'],['Prosto','Tout droit','PRO-sto'],['Daleko','Loin','da-LÈ-ko'],['Blisko','Près','BLI-sko'],['Sklep','Le magasin','SKLÈP'],['To za drogo','C\'est trop cher','to za DRO-go'],['Szukam…','Je cherche…','CHOU-kam']]},
+{t:'Tous les jours',s:'Le temps, la maison, ce que tu ressens',w:[
+['Dzisiaj','Aujourd\'hui','DJI-chiaï'],['Jutro','Demain','YOU-tro'],['Wczoraj','Hier','FTCHO-raï'],['Teraz','Maintenant','TÈ-ras'],['Mieszkanie','L\'appartement','myèch-KA-gnè'],['Praca','Le travail','PRA-tsa'],['Przyjaciel','Un ami','pcheu-YA-tchièl'],['Lubię to','J\'aime ça','LOU-byè to'],['Jestem głodny','J\'ai faim','YÈS-tèm GWOD-neu'],['Jestem zmęczony','Je suis fatigué','YÈS-tèm zmèn-TCHO-neu'],['Zimno','Il fait froid','ZIM-no'],['Pięknie!','C\'est magnifique !','PYÈNK-gnè']]},
+{t:'Le petit plus',s:'Pour faire sourire les Polonais',w:[
+['Jeszcze jeden','Encore un','YÈCH-tchè YÈ-dèn'],['Super!','Génial !','SOU-pèr'],['Bardzo dobrze','Très bien','BAR-dzo DOB-jè'],['Nie ma problemu','Pas de problème','gnè ma pro-BLÈ-mou'],['Wszystko w porządku?','Tout va bien ?','FCHEUST-ko f po-JONT-kou'],['Powodzenia!','Bonne chance !','po-vo-DZÈ-gna'],['Do zobaczenia!','À bientôt !','do zo-ba-TCHÈ-gna'],['Kocham Polskę','J\'aime la Pologne','KO-ham POL-skè'],['Wesołych Świąt!','Joyeux Noël !','vè-SO-weuh CHVIONT'],['Wszystkiego najlepszego!','Meilleurs vœux / Joyeux anniversaire','fcheust-KIÈ-go naï-lèp-CHÈ-go']]}
+];
+
+const D=[
+{t:'Rencontrer quelqu\'un',s:'Kasia, à une soirée',who:'Kasia',l:[
+['o','Cześć! Jak masz na imię?','Salut ! Comment tu t\'appelles ?','TCHÈCHTCH ! yak mach na I-myè'],
+['m','Mam na imię Yo. A ty?','Je m\'appelle Yo. Et toi ?','mam na I-myè yo. a TEU',['Na zdrowie!','Dobranoc.']],
+['o','Mam na imię Kasia. Miło mi!','Je m\'appelle Kasia. Enchantée !','mam na I-myè KA-chia. MI-wo mi'],
+['m','Miło mi!','Enchanté !','MI-wo mi',['Przepraszam.','Ile to kosztuje?']],
+['o','Skąd jesteś?','D\'où viens-tu ?','SKONT YÈS-tèch'],
+['m','Jestem z Francji.','Je viens de France.','YÈS-tèm s FRAN-tsyi',['Jestem głodny.','W prawo.']],
+['o','Super! Mówisz po polsku?','Génial ! Tu parles polonais ?','SOU-pèr ! MOU-vich po POL-skou'],
+['m','Trochę. Proszę mówić wolniej.','Un peu. Parle plus lentement, s\'il te plaît.','TRO-hè. PRO-chè MOU-vitch VOL-gnèy',['Pyszne!','Do widzenia.']],
+['o','Jasne! Witaj w Polsce!','Bien sûr ! Bienvenue en Pologne !','YAS-nè ! VI-taï f POL-stsè']]},
+{t:'Au café',s:'Commander un café',who:'Serveur',l:[
+['o','Dzień dobry! Co podać?','Bonjour ! Qu\'est-ce que je vous sers ?','DJIÈGN DO-breu ! TSO PO-datch'],
+['m','Poproszę kawę.','Un café, s\'il vous plaît.','po-PRO-chè KA-vè',['Nie wiem.','Dobranoc!']],
+['o','Z mlekiem?','Avec du lait ?','z MLÈ-kyèm'],
+['m','Tak, poproszę.','Oui, s\'il vous plaît.','TAK, po-PRO-chè',['Jestem z Francji.','W lewo.']],
+['o','Coś jeszcze?','Autre chose ?','TSOCH YÈCH-tchè'],
+['m','Nie, dziękuję. Ile płacę?','Non, merci. Je vous dois combien ?','gnè, djièn-KOU-yè. I-lè PWA-tsè',['Na razie!','Mam na imię Yo.']],
+['o','Dwanaście złotych.','Douze zlotys.','dva-NACH-tchè ZWO-teuh'],
+['m','Płacę kartą.','Je paie par carte.','PWA-tsè KAR-ton',['Jutro.','Dobry wieczór.']],
+['o','Proszę bardzo. Smacznego!','Voilà. Régalez-vous !','PRO-chè BAR-dzo. smatch-NÈ-go'],
+['m','Dziękuję! Do widzenia!','Merci ! Au revoir !','djièn-KOU-yè ! do vi-DZÈ-gna',['Pomocy!','Zimno.']]]},
+{t:'Trouver son chemin',s:'Aller à la gare',who:'Passante',l:[
+['m','Przepraszam, gdzie jest dworzec?','Excusez-moi, où est la gare ?','pchè-PRA-cham, GDJIÈ yèst DVO-jèts',['Smacznego!','Jestem zmęczony.']],
+['o','Prosto, potem w lewo.','Tout droit, puis à gauche.','PRO-sto, PO-tèm v LÈ-vo'],
+['m','Daleko?','C\'est loin ?','da-LÈ-ko',['Pyszne!','Na zdrowie!']],
+['o','Nie, blisko. Pięć minut.','Non, c\'est près. Cinq minutes.','gnè, BLI-sko. PYÈNTCH MI-nout'],
+['m','Dziękuję bardzo!','Merci beaucoup !','djièn-KOU-yè BAR-dzo',['Dwa piwa.','Dobranoc.']],
+['o','Nie ma za co. Powodzenia!','De rien. Bonne chance !','gnè ma ZA tso. po-vo-DZÈ-gna']]},
+{t:'Le nouveau voisin',s:'Ton premier jour dans l\'immeuble',who:'Pani Ewa',tip:'Avec un inconnu plus âgé, on vouvoie : « Pan » (monsieur) et « Pani » (madame) remplacent « tu ».',l:[
+['o','Dzień dobry! Pan jest nowym sąsiadem?','Bonjour ! Vous êtes le nouveau voisin ?','DJIÈGN DO-breu ! pan yèst NO-veum son-CHIA-dèm'],
+['m','Tak! Mieszkam tutaj od dzisiaj.','Oui ! J\'habite ici depuis aujourd\'hui.','TAK ! MIÈCH-kam TOU-taï od DJI-chiaï',['Ile to kosztuje?','Smacznego!']],
+['o','Witamy! Skąd Pan jest?','Bienvenue ! D\'où venez-vous ?','vi-TA-meu ! SKONT pan YÈST'],
+['m','Jestem Francuzem.','Je suis français.','YÈS-tèm fran-TSOU-zèm',['Dobranoc!','Jestem głodny.']],
+['o','Jak Pan ma na imię?','Comment vous appelez-vous ?','yak pan MA na I-myè'],
+['m','Mam na imię Yo. Miło mi!','Je m\'appelle Yo. Enchanté !','mam na I-myè yo. MI-wo mi',['W prawo.','Rachunek, proszę.']],
+['o','Mnie też miło. Jestem Ewa. Do zobaczenia!','Moi aussi, ravie. Je suis Ewa. À bientôt !','MGNÈ tèch MI-wo. YÈS-tèm È-va. do zo-ba-TCHÈ-gna']]}
+];
+
+const S=[
+['sz','ch, comme « chat »','szukam','CHOU-kam'],['cz','tch, comme « tchao »','cześć','TCHÈCHTCH'],['rz · ż','j, comme « jour »','może (peut-être)','MO-jè'],['ś · si','ch doux, langue contre le palais','siedem','CHIÈ-dèm'],['ć · ci','tch doux','ciepło (il fait chaud)','TCHIÈ-pwo'],['ź · zi','j doux','zima (l\'hiver)','JI-ma'],['dz · dź','dz / dj','dzień','DJIÈGN'],['ń · ni','gn, comme « montagne »','nie','GNÈ'],['w','v','woda (l\'eau)','VO-da'],['ł','w anglais, comme le « ou » de « oui »','miło','MI-wo'],['ch · h','h soufflé, comme la jota espagnole','chleb (le pain)','HLÈP'],['c','ts, comme « tsé-tsé »','co (quoi)','TSO'],['j','y, comme « yoyo »','jutro','YOU-tro'],['y','eu : un « i » sombre, langue reculée','ty (toi)','TEU'],['u · ó','ou','mówię','MOU-vyè'],['e','è, toujours prononcé','teraz','TÈ-ras'],['ą','on','kartą','KAR-ton'],['ę','in · juste « è » en fin de mot','proszę','PRO-chè']
+];
+
+
+const DREQ=[1,4,5,6];
+const P=[['być','être','BEUTCH'],['bić','frapper','BITCH'],['dobry','bon','DO-breu'],['dobre','bonnes','DO-brè'],['kasza','le gruau','KA-cha'],['Kasia','Kasia (prénom)','KA-chia'],['czy','est-ce que','TCHEU'],['ci','à toi','TCHI'],['my','nous','MEU'],['mi','à moi','MI'],['los','le destin','LOS'],['łoś','l\'élan','WOCH']];
+
+const G=[
+{li:1,t:'Je et tu',s:'Le verbe change selon la personne',rule:'Pas besoin de dire « je » ou « tu » : la fin du verbe suffit. Pour <b>je</b>, le verbe finit le plus souvent par <b>-m</b> (mam, mieszkam) ou <b>-ę</b> (mówię, lubię). Pour <b>tu</b>, il finit par <b>-sz</b> (masz, mieszkasz, mówisz).',ex:[['mam · masz','j\'ai · tu as','MAM · MACH'],['mieszkam · mieszkasz','j\'habite · tu habites','MIÈCH-kam · MIÈCH-kach'],['mówię · mówisz','je parle · tu parles','MOU-vyè · MOU-vich']],d:[
+ {f:'___ w Polsce?',b:'mieszkam → tu ?',a:'Mieszkasz',pl:'Mieszkasz w Polsce?',fr:'Tu habites en Pologne ?',ph:'MIÈCH-kach f POL-stsè'},
+ {f:'___ po francusku?',b:'mówię → tu ?',a:'Mówisz',pl:'Mówisz po francusku?',fr:'Tu parles français ?',ph:'MOU-vich po fran-TSOU-skou'},
+ {f:'___ czas?',b:'mam → tu ?',a:'Masz',pl:'Masz czas?',fr:'Tu as le temps ?',ph:'MACH TCHAS'},
+ {f:'___?',b:'rozumiem → tu ?',a:'Rozumiesz',pl:'Rozumiesz?',fr:'Tu comprends ?',ph:'ro-ZOU-myèch'},
+ {f:'___ kawę?',b:'lubię → tu ?',a:'Lubisz',pl:'Lubisz kawę?',fr:'Tu aimes le café ?',ph:'LOU-bich KA-vè'},
+ {f:'___ po polsku.',b:'mówisz → je ?',a:'Mówię',pl:'Mówię po polsku.',fr:'Je parle polonais.',ph:'MOU-vyè po POL-skou'}]},
+{li:3,t:'Les prix en złoty',s:'1 złoty, 2 złote, 5 złotych',rule:'La monnaie polonaise change de forme selon le nombre : après <b>1</b> on dit <b>złoty</b>, après <b>2, 3, 4</b> on dit <b>złote</b>, et à partir de <b>5</b> on dit <b>złotych</b>. C\'est pour ça que le serveur disait « dwanaście złotych » (12 zlotys).',ex:[['jeden złoty','1 zloty','YÈ-dèn ZWO-teu'],['dwa złote','2 zlotys','DVA ZWO-tè'],['pięć złotych','5 zlotys','PYÈNTCH ZWO-teuh']],d:[
+ {f:'dwa ___',b:'złoty',a:'złote',pl:'dwa złote',fr:'2 zlotys',ph:'DVA ZWO-tè'},
+ {f:'pięć ___',b:'złoty',a:'złotych',pl:'pięć złotych',fr:'5 zlotys',ph:'PYÈNTCH ZWO-teuh'},
+ {f:'trzy ___',b:'złoty',a:'złote',pl:'trzy złote',fr:'3 zlotys',ph:'TCHEU ZWO-tè'},
+ {f:'jeden ___',b:'złoty',a:'złoty',pl:'jeden złoty',fr:'1 zloty',ph:'YÈ-dèn ZWO-teu'},
+ {f:'dziesięć ___',b:'złoty',a:'złotych',pl:'dziesięć złotych',fr:'10 zlotys',ph:'DJIÈ-chièntch ZWO-teuh'},
+ {f:'cztery ___',b:'złoty',a:'złote',pl:'cztery złote',fr:'4 zlotys',ph:'TCHTÈ-reu ZWO-tè'},
+ {f:'sto ___',b:'złoty',a:'złotych',pl:'sto złotych',fr:'100 zlotys',ph:'STO ZWO-teuh'}]},
+{li:4,t:'Commander : kawa → kawę',s:'Pourquoi on dit « Poproszę kawę »',rule:'Après <b>poproszę</b> (je voudrais), <b>chcę</b> (je veux) ou <b>lubię</b> (j\'aime), la chose demandée change de fin : les mots féminins en <b>-a</b> prennent <b>-ę</b>. kawa → kawę, woda → wodę. Les objets masculins ou neutres ne changent pas : piwo → piwo, sok → sok.',ex:[['kawa → Poproszę kawę.','le café → Un café, s\'il vous plaît.','po-PRO-chè KA-vè'],['woda → Poproszę wodę.','l\'eau → De l\'eau, s\'il vous plaît.','po-PRO-chè VO-dè'],['piwo → Poproszę piwo.','la bière → Une bière, s\'il vous plaît.','po-PRO-chè PI-vo']],d:[
+ {f:'Poproszę ___.',b:'herbata',a:'herbatę',pl:'Poproszę herbatę.',fr:'Un thé, s\'il vous plaît.',ph:'po-PRO-chè hèr-BA-tè'},
+ {f:'Poproszę ___.',b:'zupa',a:'zupę',pl:'Poproszę zupę.',fr:'Une soupe, s\'il vous plaît.',ph:'po-PRO-chè ZOU-pè'},
+ {f:'Poproszę ___.',b:'kanapka',a:'kanapkę',pl:'Poproszę kanapkę.',fr:'Un sandwich, s\'il vous plaît.',ph:'po-PRO-chè ka-NAP-kè'},
+ {f:'Poproszę ___.',b:'sok',a:'sok',pl:'Poproszę sok.',fr:'Un jus, s\'il vous plaît.',ph:'po-PRO-chè SOK'},
+ {f:'Chcę ___.',b:'woda',a:'wodę',pl:'Chcę wodę.',fr:'Je veux de l\'eau.',ph:'HTSÈ VO-dè'},
+ {f:'Lubię ___.',b:'kawa',a:'kawę',pl:'Lubię kawę.',fr:'J\'aime le café.',ph:'LOU-byè KA-vè'},
+ {f:'Poproszę ___.',b:'bułka',a:'bułkę',pl:'Poproszę bułkę.',fr:'Un petit pain, s\'il vous plaît.',ph:'po-PRO-chè BOUW-kè'},
+ {f:'Poproszę ___.',b:'piwo',a:'piwo',pl:'Poproszę piwo.',fr:'Une bière, s\'il vous plaît.',ph:'po-PRO-chè PI-vo'}]}
+];
+// mots solides réutilisés dans des phrases nouvelles : [phrase à trou, réponse, français, phrase complète, prononciation]
+const CX={
+'0-0':['___ dobry, Pani Ewo!','Dzień','Bonjour, madame Ewa !','Dzień dobry, Pani Ewo!','DJIÈGN DO-breu, PA-gni È-vo'],
+'0-6':['___ bardzo!','Dziękuję','Merci beaucoup !','Dziękuję bardzo!','djièn-KOU-yè BAR-dzo'],
+'0-7':['Kawę, ___.','proszę','Un café, s\'il vous plaît.','Kawę, proszę.','KA-vè, PRO-chè'],
+'0-8':['___, gdzie jest dworzec?','Przepraszam','Excusez-moi, où est la gare ?','Przepraszam, gdzie jest dworzec?','pchè-PRA-cham, GDJIÈ yèst DVO-jèts'],
+'1-2':['Cześć, Kasia! ___ mi.','Miło','Salut Kasia ! Enchanté.','Cześć, Kasia! Miło mi.','TCHÈCHTCH, KA-chia ! MI-wo mi'],
+'1-6':['___ Francuzem, a ty?','Jestem','Je suis français, et toi ?','Jestem Francuzem, a ty?','YÈS-tèm fran-TSOU-zèm, a TEU'],
+'2-0':['Przepraszam, nie ___.','rozumiem','Pardon, je ne comprends pas.','Przepraszam, nie rozumiem.','pchè-PRA-cham, gnè ro-ZOU-myèm'],
+'2-7':['Nie ___, gdzie jest sklep.','wiem','Je ne sais pas où est le magasin.','Nie wiem, gdzie jest sklep.','gnè VIÈM, GDJIÈ yèst SKLÈP'],
+'3-0':['Jeszcze ___!','jeden','Encore un !','Jeszcze jeden!','YÈCH-tchè YÈ-dèn'],
+'3-1':['Poproszę ___ piwa.','dwa','Deux bières, s\'il vous plaît.','Poproszę dwa piwa.','po-PRO-chè DVA PI-va'],
+'4-0':['___ herbatę.','Poproszę','Un thé, s\'il vous plaît.','Poproszę herbatę.','po-PRO-chè hèr-BA-tè'],
+'4-3':['Jedno ___, proszę.','piwo','Une bière, s\'il vous plaît.','Jedno piwo, proszę.','YÈD-no PI-vo, PRO-chè'],
+'5-0':['___ kosztuje bilet?','Ile','Combien coûte le billet ?','Ile kosztuje bilet?','I-lè koch-TOU-yè BI-lèt'],
+'5-2':['Gdzie jest ___?','dworzec','Où est la gare ?','Gdzie jest dworzec?','GDJIÈ yèst DVO-jèts'],
+'5-5':['Prosto, potem w ___.','lewo','Tout droit, puis à gauche.','Prosto, potem w lewo.','PRO-sto, PO-tèm v LÈ-vo'],
+'5-6':['Dworzec? W ___, blisko.','prawo','La gare ? À droite, tout près.','Dworzec? W prawo, blisko.','DVO-jèts ? f PRA-vo, BLI-sko'],
+'5-10':['___ jest blisko.','Sklep','Le magasin est tout près.','Sklep jest blisko.','SKLÈP yèst BLI-sko'],
+'6-0':['___ jest zimno.','Dzisiaj','Aujourd\'hui, il fait froid.','Dzisiaj jest zimno.','DJI-chiaï yèst ZIM-no'],
+'6-1':['Do zobaczenia ___!','jutro','À demain !','Do zobaczenia jutro!','do zo-ba-TCHÈ-gna YOU-tro'],
+'6-3':['___ jestem zmęczony.','Teraz','Là, je suis fatigué.','Teraz jestem zmęczony.','TÈ-ras YÈS-tèm zmèn-TCHO-neu'],
+'6-7':['___ kawę z mlekiem.','Lubię','J\'aime le café au lait.','Lubię kawę z mlekiem.','LOU-byè KA-vè z MLÈ-kyèm'],
+'6-8':['Jestem ___, poproszę menu.','głodny','J\'ai faim, la carte s\'il vous plaît.','Jestem głodny, poproszę menu.','YÈS-tèm GWOD-neu, po-PRO-chè MÈ-nou']
+};
+const ST=[
+{t:'Yo se présente',req:2,l:[['Cześć! Mam na imię Yo.','Salut ! Je m\'appelle Yo.','TCHÈCHTCH ! mam na I-myè yo'],['Jestem Francuzem.','Je suis français.','YÈS-tèm fran-TSOU-zèm'],['Mieszkam w Panamie.','J\'habite au Panama.','MIÈCH-kam f pa-NA-miè'],['Będę mieszkać w Polsce.','Je vais vivre en Pologne.','BÈN-dè MIÈCH-katch f POL-stsè'],['Mówię trochę po polsku.','Je parle un peu polonais.','MOU-vyè TRO-hè po POL-skou'],['Miło mi!','Enchanté !','MI-wo mi']],
+ qs:[['Où habite Yo maintenant ?',['Au Panama','En Pologne','En France'],0],['Où va-t-il vivre ?',['En France','En Pologne','Au Panama'],1],['Il parle polonais…',['Très bien','Pas du tout','Un peu'],2]]},
+{t:'Au café',req:4,l:[['Dzień dobry! Poproszę kawę z mlekiem.','Bonjour ! Un café au lait, s\'il vous plaît.','DJIÈGN DO-breu ! po-PRO-chè KA-vè z MLÈ-kyèm'],['I wodę, proszę.','Et de l\'eau, s\'il vous plaît.','i VO-dè, PRO-chè'],['Kawa jest pyszna!','Le café est délicieux !','KA-va yèst PEUCH-na'],['Rachunek, proszę. Płacę kartą.','L\'addition, s\'il vous plaît. Je paie par carte.','ra-HOU-nèk, PRO-chè. PWA-tsè KAR-ton'],['Dziękuję, do widzenia!','Merci, au revoir !','djièn-KOU-yè, do vi-DZÈ-gna']],
+ qs:[['Qu\'est-ce qu\'il commande ?',['Une bière','Un café au lait et de l\'eau','Un thé'],1],['Le café est…',['Délicieux','Trop cher','Froid'],0],['Comment paie-t-il ?',['En espèces','Il ne paie pas','Par carte'],2]]},
+{t:'Où est la gare ?',req:5,l:[['Przepraszam, gdzie jest dworzec?','Excusez-moi, où est la gare ?','pchè-PRA-cham, GDJIÈ yèst DVO-jèts'],['Dworzec? Prosto, potem w prawo.','La gare ? Tout droit, puis à droite.','DVO-jèts ? PRO-sto, PO-tèm f PRA-vo'],['Daleko?','C\'est loin ?','da-LÈ-ko'],['Nie, blisko. Pięć minut.','Non, c\'est près. Cinq minutes.','gnè, BLI-sko. PYÈNTCH MI-nout'],['A gdzie jest sklep?','Et où est le magasin ?','a GDJIÈ yèst SKLÈP'],['Sklep jest w lewo.','Le magasin est à gauche.','SKLÈP yèst v LÈ-vo'],['Dziękuję bardzo!','Merci beaucoup !','djièn-KOU-yè BAR-dzo']],
+ qs:[['Pour la gare, il faut aller…',['Tout droit, puis à droite','À gauche','Loin, en bus'],0],['La gare est à…',['Une heure','Cinq minutes','Dix minutes'],1],['Le magasin est…',['À droite','Tout droit','À gauche'],2]]},
+{t:'Une journée',req:6,l:[['Dzisiaj jest zimno.','Aujourd\'hui, il fait froid.','DJI-chiaï yèst ZIM-no'],['Teraz jestem w pracy.','Là, je suis au travail.','TÈ-ras YÈS-tèm f PRA-tseu'],['Jestem zmęczony i głodny.','Je suis fatigué et j\'ai faim.','YÈS-tèm zmèn-TCHO-neu i GWOD-neu'],['Jutro piwo z przyjacielem!','Demain, une bière avec un ami !','YOU-tro PI-vo s pcheu-ya-TCHIÈ-lèm'],['Lubię to!','J\'aime ça !','LOU-byè to']],
+ qs:[['Quel temps fait-il ?',['Il fait beau','Il fait froid','Il pleut'],1],['Où est-il en ce moment ?',['Au travail','Au café','À la gare'],0],['Que fait-il demain ?',['Il travaille','Il part en Pologne','Une bière avec un ami'],2]]}
+];
+
+const ITEMS={},ALL=[];
+L.forEach((l,i)=>l.w.forEach((w,j)=>{const id=i+'-'+j;ITEMS[id]={id,w,li:i};ALL.push(id)}));
+G.forEach((g,gi)=>g.d.forEach((d,n)=>{const id='g'+gi+'-'+n;ITEMS[id]={id,w:[d.pl,d.fr,d.ph],li:-1,g:gi,d}}));
+const INT=[0,1,3,7,16,35,90];
+const K='polski_yo_v1';
+let st={done:{},comp:{},srs:{},nt:{d:0,n:0},gd:{},sd:{},dd:{},best:0,xp:0,streak:0,last:'',slow:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const q=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const norm=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+
+// anciens progrès : leçons déjà réussies -> mots à revoir aujourd'hui
+Object.keys(st.done).forEach(i=>{if(!st.comp[i]){st.comp[i]=true;L[i]&&L[i].w.forEach((_,j)=>{const id=i+'-'+j;if(!st.srs[id])st.srs[id]=[1,today(),0]})}});
+save();
+
+const learned=()=>Object.keys(st.srs).filter(id=>ITEMS[id]);
+const dueList=()=>learned().filter(id=>st.srs[id][1]<=today()).sort((a,b)=>st.srs[a][1]-st.srs[b][1]||st.srs[a][0]-st.srs[b][0]);
+const nextLesson=()=>L.findIndex((_,i)=>!st.comp[i]);
+const unlocked=i=>i===0||!!st.comp[i-1]||!!st.comp[i];
+
+let voice=null;
+const pickVoice=()=>{try{voice=speechSynthesis.getVoices().find(v=>/^pl/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+let warned=false;
+function speak(t,cb){
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t.replace(/…/g,' '));
+  u.lang='pl-PL';if(voice)u.voice=voice;u.rate=st.slow?.65:.92;if(cb)u.onend=cb;
+  speechSynthesis.speak(u);
+  if(!voice&&!warned){warned=true;setTimeout(()=>{pickVoice();if(!voice)note('Pas de voix polonaise trouvée sur cet appareil. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Polonais. Si le son ne marche pas ici, ouvre la page dans Safari.')},600)}
+ }catch(e){note('La voix n\'est pas disponible ici. Ouvre la page dans Safari pour entendre le polonais.')}
+}
+function note(m){const n=$('note');n.textContent=m;n.style.display='block'}
+
+function gain(x){
+ const t=dk(new Date()),y=new Date();y.setDate(y.getDate()-1);
+ if(st.last!==t){st.streak=st.last===dk(y)?st.streak+1:1;st.last=t}
+ st.xp+=x;save();stats();
+}
+function stats(){const n=learned().length;$('sxp').textContent=st.xp+' XP';$('sstreak').textContent='Série : '+st.streak+' j';$('swords').textContent=n+(n>1?' mots':' mot')}
+
+// carte du haut : rappel actif sur un mot déjà appris, sinon mot du jour
+let wod={id:ALL[today()%ALL.length],hid:false};
+function drawWod(){
+ const w=ITEMS[wod.id].w;
+ $('wodLabel').textContent=wod.hid?'Te souviens-tu ? Dis-le à voix haute':(learned().length?'Un de tes mots':'Mot du jour');
+ $('wodPl').textContent=wod.hid?'?':w[0];$('wodFr').textContent=w[1];$('wodPh').textContent=wod.hid?'':w[2];
+ $('wodSay').textContent=wod.hid?'Révéler':'Écouter';
+}
+function newWod(){const pool=learned();if(pool.length){let n;do{n=pool[Math.random()*pool.length|0]}while(n===wod.id&&pool.length>1);wod={id:n,hid:true}}else{let n;do{n=ALL[Math.random()*ALL.length|0]}while(n===wod.id);wod={id:n,hid:false}}drawWod()}
+
+const wc=(w,extra='')=>`<button class="wc" data-pl="${q(w[0])}"><div class="pl">${w[0]}</div><div class="fr">${w[1]}</div><div class="ph">${w[2]}</div>${extra}</button>`;
+const slowBtn=t=>`<div class="slow"><span>${t||'Touche un mot pour l\'entendre'}</span><button class="sw" id="slowSw" aria-pressed="${st.slow}"><span></span>Voix lente</button></div>`;
+const strength=b=>`<div class="str" aria-label="Solidité ${b} sur 6">${[1,2,3,4,5,6].map(i=>`<i class="${i<=b?'y':''}"></i>`).join('')}</div>`;
+const inDays=d=>{const n=d-today();return n<=0?'à revoir aujourd\'hui':n===1?'à revoir demain':'à revoir dans '+n+' j'};
+
+/* ---------- séances ---------- */
+function lessonQ(li){
+ const ids=L[li].w.map((_,j)=>li+'-'+j),Q=[];
+ for(let c=0;c<ids.length;c+=4){
+  const ch=ids.slice(c,c+4);
+  ch.forEach(id=>Q.push({t:'intro',id}));
+  sh([...ch,...sh(ids.slice(0,c)).slice(0,2)]).forEach((id,x)=>Q.push({t:'mcq',id,d:x%2?'fp':'pf'}));
+ }
+ sh(ids).forEach(id=>Q.push({t:'recall',id}));
+ return Q;
+}
+function startLesson(li){
+ if(st.nt.d!==today())st.nt={d:today(),n:0};
+ go({n:'run',tab:'today',s:{m:'lesson',li,title:'Leçon '+(li+1)+' · '+L[li].t,q:lessonQ(li),k:0,first:{},ok:0,tot:0}});
+}
+function taskFor(id){
+ const r=st.srs[id],b=r[0],it=ITEMS[id];
+ if(it.g!=null)return {t:'frame',id};
+ if(b<=1)return {t:'recall',id,h:1,h0:1};
+ if(b>=3&&CX[id]&&Math.random()<.55)return {t:'use',id};
+ if(b>=3&&Math.random()<.3)return {t:'listen',id};
+ return {t:'recall',id};
+}
+const gramNext=()=>G.findIndex((g,gi)=>st.comp[g.li]&&!st.gd[gi]);
+function startGram(gi){
+ const ids=G[gi].d.map((_,n)=>'g'+gi+'-'+n);
+ go({n:'run',tab:'today',s:{m:'gram',gi,title:'Grammaire · '+G[gi].t,q:[{t:'rule',gi},...sh(ids).map(id=>({t:'frame',id}))],k:0,first:{},ok:0,tot:0}});
+}
+function startReview(){
+ const ids=dueList().slice(0,25);
+ go({n:'run',tab:'today',s:{m:'review',title:'Révisions du jour',q:sh(ids).map(taskFor),k:0,first:{},ok:0,tot:0}});
+}
+function startFree(){
+ const ids=learned().sort((a,b)=>st.srs[a][0]-st.srs[b][0]||st.srs[b][2]-st.srs[a][2]).slice(0,10);
+ go({n:'run',tab:'words',s:{m:'free',title:'Entraînement libre',q:sh(ids).map(taskFor),k:0,first:{},ok:0,tot:0}});
+}
+function opts(t){
+ if(t.o)return t.o;
+ const it=ITEMS[t.id];
+ let pool=it.li>=0?L[it.li].w.map((_,j)=>it.li+'-'+j):ALL;
+ if(pool.length<4)pool=ALL;
+ return t.o=sh([t.id,...sh(pool.filter(x=>x!==t.id)).slice(0,3)]);
+}
+const phaseName={intro:'Découvrir',mcq:'Reconnaître',listen:'Écouter',recall:'Se souvenir',rule:'Comprendre',frame:'Transformer',use:'Réutiliser'};
+
+function runView(){
+ const s=v.s,app=$('app');
+ if(s.k>=s.q.length)return endView();
+ const t=s.q[s.k];
+ if(t.t==='rule'){const g=G[t.gi];app.innerHTML=`<button class="back" data-act="quit">‹ Quitter</button><div class="bar"><i style="width:0%"></i></div><div class="phase"><span>${s.title}</span><b>Comprendre</b></div><div class="q" style="text-align:start"><small>${g.s}</small><h2 style="margin:6px 0 10px">${g.t}</h2><p>${g.rule}</p>${g.ex.map(e=>`<button class="wc" style="margin-top:8px" data-pl="${q(e[0].split(' · ')[0].split(' → ').pop())}"><div class="pl">${e[0]}</div><div class="fr">${e[1]}</div><div class="ph">${e[2]}</div></button>`).join('')}</div><div class="sticky"><button class="btn red" data-act="next">J'ai compris, on pratique</button></div>`;return}
+ const w=ITEMS[t.id].w;
+ let h=`<button class="back" data-act="quit">‹ Quitter</button><div class="bar"><i style="width:${s.k/s.q.length*100}%"></i></div><div class="phase"><span>${s.title}</span><b>${phaseName[t.t]}</b></div>`;
+ if(t.t==='intro'){
+  h+=`<div class="q"><small>Nouveau · écoute, puis répète à voix haute</small><div class="ask">${w[0]}</div><div class="ph">${w[2]}</div><div class="sol" style="color:var(--blue);font-size:22px">${w[1]}</div><div class="row"><button class="btn" data-pl="${q(w[0])}">Réécouter</button></div></div><div class="sticky"><button class="btn ok" data-act="said">Je l'ai dit à voix haute</button></div>`;
+  app.innerHTML=h;if(!t.a)speak(w[0]);return;
+ }
+ if(t.t==='mcq'||t.t==='listen'){
+  const o=opts(t),pf=t.t==='listen'||t.d==='pf';
+  const ask=t.t==='listen'?`<small>Qu'est-ce que tu entends ?</small><div class="ask">${t.a?w[0]:'?'}</div><div class="ph">${t.a?w[2]:''}</div><button class="btn red" data-pl="${q(w[0])}">Réécouter</button>`
+   :pf?`<small>Que veut dire…</small><div class="ask">${w[0]}</div><div class="ph">${w[2]}</div><button class="btn" data-pl="${q(w[0])}">Réécouter</button>`
+   :`<small>Comment dit-on en polonais…</small><div class="ask fr">${w[1]}</div><div class="ph">${t.a?w[2]:''}</div>`;
+  h+=`<div class="q">${ask}</div><div class="opts">${o.map((id,i)=>{const x=ITEMS[id].w;const c=t.a?(id===t.id?' good':i===t.pick?' bad':''):'';return `<button class="opt${c}" data-ans="${i}">${pf?x[1]:x[0]}</button>`}).join('')}</div>`;
+  if(t.a)h+=`<div class="sticky"><button class="btn ${t.r?'blue':'red'}" data-act="next">${t.r?'Bien joué ! Continuer':'Ce sera pour la prochaine. Continuer'}</button></div>`;
+  app.innerHTML=h;if(!t.a&&pf)speak(w[0]);return;
+ }
+ if(t.t==='frame'||t.t==='use'){
+  const c=cloze(t);
+  h+=`<div class="q"><small>${t.t==='use'?'Complète la phrase':'Transforme le mot'}</small><div class="ask fr" style="font-size:clamp(22px,6vw,30px)">${c.fr}</div><div class="sol" style="font-size:26px">${t.a?c.full:c.frame.replace('___','<span style="color:var(--gold)">_____</span>')}</div>${c.base&&!t.a?`<p class="hint" style="font-size:17px">${c.base}</p>`:''}${t.a?`<div class="ph">${c.ph}</div><button class="btn" data-pl="${q(c.full)}">Réécouter</button>`:''}</div>`;
+  if(t.a)h+=`<div class="fb ${t.r?'y':'n'}">${t.msg}</div><div class="sticky"><button class="btn ${t.r?'blue':'red'}" data-act="next">Continuer</button></div>`;
+  else h+=`<form class="ans" id="ansForm"><input id="recIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Le mot manquant…" aria-label="Le mot manquant en polonais" value="${q(v.typed||'')}"><button class="btn blue" type="submit">Vérifier</button></form><p class="sub" style="text-align:center;margin:8px 0 0;font-size:14px">Les accents polonais ne sont pas obligatoires.</p><div class="row"><button class="btn" data-act="idk">Je ne sais pas</button></div>`;
+  app.innerHTML=h;if(!t.a){const i=$('recIn');try{i.focus({preventScroll:true})}catch(e){}}return;
+ }
+ // recall
+ const hint=t.h?w[0].split(' ').map(x=>x.slice(0,t.h)+x.slice(t.h).replace(/[^\s.,!?…]/g,'_')).join(' '):'';
+ h+=`<div class="q"><small>Comment dit-on en polonais…</small><div class="ask fr">${w[1]}</div>`;
+ if(t.a){
+  h+=`<div class="sol">${w[0]}</div><div class="ph">${w[2]}</div><button class="btn" data-pl="${q(w[0])}">Réécouter</button></div>`;
+  h+=`<div class="fb ${t.r?'y':'n'}">${t.msg}</div><div class="sticky"><button class="btn ${t.r?'blue':'red'}" data-act="next">Continuer</button></div>`;
+ }else if(t.sp){
+  h+=`<div class="sol">${w[0]}</div><div class="ph">${w[2]}</div><button class="btn" data-pl="${q(w[0])}">Réécouter</button></div><p class="sub" style="text-align:center">Tu l'avais dit juste, avant de voir la réponse ?</p><div class="sticky"><button class="btn red" data-act="spno">Raté</button><button class="btn ok" data-act="spyes">Je l'avais</button></div>`;
+ }else{
+  h+=`<div class="hint">${hint}</div></div><form class="ans" id="ansForm"><input id="recIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Ta réponse…" aria-label="Ta réponse en polonais" value="${q(v.typed||'')}"><button class="btn blue" type="submit">Vérifier</button></form>
+  <p class="sub" style="text-align:center;margin:8px 0 0;font-size:14px">Les accents polonais ne sont pas obligatoires.</p><div class="row"><button class="btn" data-act="hint">Indice</button><button class="btn" data-act="speakmode">Le dire à voix haute</button><button class="btn" data-act="idk">Je ne sais plus</button></div>`;
+ }
+ app.innerHTML=h;
+ if(!t.a&&!t.sp){const i=$('recIn');try{i.focus({preventScroll:true})}catch(e){}}
+}
+
+function cloze(t){
+ const it=ITEMS[t.id];
+ if(it.g!=null){const d=it.d;return {frame:d.f,ans:d.a,fr:d.fr,full:d.pl,ph:d.ph,base:d.b}}
+ const c=CX[t.id];return {frame:c[0],ans:c[1],fr:c[2],full:c[3],ph:c[4]};
+}
+function grade(ok,help){
+ const s=v.s,t=s.q[s.k],id=t.id;
+ t.a=true;t.r=ok;
+ const first=!s.first[id+t.t];s.first[id+t.t]=1;
+ if(first&&t.t!=='intro'){s.tot++;if(ok)s.ok++}
+ if(ok)gain(t.t==='recall'?10:5);
+ if(s.m==='review'&&first){
+  const r=st.srs[id];
+  if(ok&&!help){r[0]=Math.min(6,r[0]+1);r[1]=today()+INT[r[0]]}
+  else if(ok){r[1]=today()+1}
+  else{r[0]=1;r[1]=today()+1;r[2]++}
+  save();
+ }
+ s.rc=s.rc||{};const rk=id+t.t;if(!ok&&(s.rc[rk]||0)<2){s.rc[rk]=(s.rc[rk]||0)+1;s.q.splice(Math.min(s.k+3,s.q.length),0,{t:t.t==='listen'?'recall':t.t,id,d:t.d})}
+}
+
+function endView(){
+ const s=v.s,app=$('app');
+ if(!s.fin){
+  s.fin=1;
+  if(s.m==='gram'){G[s.gi].d.forEach((_,n)=>{const id='g'+s.gi+'-'+n;if(!st.srs[id])st.srs[id]=[1,today()+1,0]});st.gd[s.gi]=1;gain(15)}
+  if(s.m==='lesson'){
+   L[s.li].w.forEach((_,j)=>{const id=s.li+'-'+j;if(!st.srs[id])st.srs[id]=[1,today()+1,0]});
+   if(!st.comp[s.li]){st.comp[s.li]=true;st.nt.n++}
+   gain(20);
+  }
+  save();
+ }
+ const pct=s.tot?Math.round(s.ok/s.tot*100):100;
+ let h=`<div class="q"><small>${s.title}</small><div class="score">${pct}%</div><p>du premier coup</p>`;
+ if(s.m==='lesson'){
+  const d=D.findIndex((_,i)=>DREQ[i]===s.li);
+  const nl=nextLesson();
+  h+=`<p>Ces mots entrent dans ta mémoire à long terme. Tu les reverras <b>demain</b>, puis dans 3 jours, une semaine, deux semaines… à chaque fois juste avant de les oublier.</p><div class="row">${d>=0?`<button class="btn red" data-dlg="${d}">Conversation : ${D[d].t}</button>`:''}${nl>=0?`<button class="btn blue" data-act="home">Retour à la séance du jour</button>`:''}</div>`;
+ }else if(s.m==='gram'){
+  h+=`<p>Ces phrases reviennent dans tes révisions, mélangées avec le reste. Tu remarqueras le même mécanisme dans les conversations et les histoires.</p><div class="row"><button class="btn blue" data-act="home">Suite de la séance</button></div>`;
+ }else if(s.m==='review'){
+  const left=dueList().length;
+  h+=`<p>${left?`Il te reste ${left} mots à revoir aujourd'hui.`:'Révisions terminées pour aujourd\'hui.'} Les mots ratés reviennent demain, ceux que tu sais s'espacent.</p><div class="row">${left?`<button class="btn red" data-act="review">Continuer les révisions</button>`:''}<button class="btn blue" data-act="home">Suite de la séance</button></div>`;
+ }else h+=`<div class="row"><button class="btn red" data-act="free">Encore 10 mots</button><button class="btn blue" data-tab="words">Mes mots</button></div>`;
+ app.innerHTML=h+'</div>';
+}
+
+/* ---------- écrans ---------- */
+let v={n:'today'};
+function render(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.getAttribute('role')==='tab'&&b.setAttribute('aria-selected',b.dataset.tab===(v.tab||v.n)));
+ stats();
+ document.body.classList.toggle('focus',v.n==='run'||v.n==='ear'||v.n==='speed');
+ const app=$('app');
+ if(v.n==='run')return runView();
+ if(v.n==='today'){
+  const due=dueList().length,nl=nextLesson(),tired=st.nt.d===today()&&st.nt.n>=2,done=Object.keys(st.comp).length;
+  const dlg=D.findIndex((_,i)=>st.comp[DREQ[i]]&&!st.dd[i]),sto=ST.findIndex((x,i)=>st.comp[x.req]&&!st.sd[i]),gn=gramNext();
+  const prac=dlg>=0?['Conversation : '+D[dlg].t,'Tu as les mots pour la jouer.',`data-dlg="${dlg}"`]:sto>=0?['Histoire : '+ST[sto].t,'Écouter du polonais que tu peux comprendre.',`data-story="${sto}"`]:learned().length>=8?['Série rapide','60 secondes pour que les mots sortent tout seuls.','data-act="speed"']:null;
+  let btn;
+  if(due)btn=`<button class="btn red" data-act="review">Commencer mes révisions (${due})</button>`;
+  else if(gn>=0)btn=`<button class="btn red" data-gram="${gn}">Comprendre : ${G[gn].t}</button>`;
+  else if(nl>=0&&!tired)btn=`<button class="btn red" data-lesson="${nl}">Commencer la leçon ${nl+1}</button>`+(prac?`<button class="btn ghost" ${prac[2]}>Ou pratiquer : ${prac[0]}</button>`:'');
+  else if(nl>=0)btn=(prac?`<button class="btn blue" ${prac[2]}>${prac[0]}</button>`:`<button class="btn blue" data-tab="talk">Pratiquer</button>`)+`<button class="btn ghost" data-lesson="${nl}">Continuer quand même avec la leçon ${nl+1}</button>`;
+  else btn=prac?`<button class="btn blue" ${prac[2]}>${prac[0]}</button>`:`<button class="btn blue" data-act="free">Entraînement libre</button>`;
+  app.innerHTML=`<section class="plan"><h2>Ta séance du jour</h2>
+   <div class="step ${due?'now':'done'}"><i>${due?1:'✓'}</i><span><b>${due?due+' mot'+(due>1?'s':'')+' à revoir':'Révisions à jour'}</b><small>On révise d'abord : c'est ce qui fixe les mots.</small></span></div>
+   ${gn>=0?`<div class="step ${!due?'now':''}"><i>2</i><span><b>Comprendre : ${G[gn].t}</b><small>${G[gn].s}. Juste ce qu'il faut, au moment où tu en as besoin.</small></span></div>`:`<div class="step ${!due&&nl>=0&&!tired?'now':nl<0?'done':''}"><i>${nl<0?'✓':2}</i><span><b>${nl<0?'Toutes les leçons sont faites':tired?'2 leçons aujourd\'hui, bravo':'Nouvelle leçon : '+L[nl].t}</b><small>${nl<0?'Garde le rythme avec les révisions.':tired?'Le cerveau consolide pendant la nuit. La suite demain.':'Écouter, reconnaître, puis écrire de mémoire.'}</small></span></div>`}
+   <div class="step ${prac&&!due&&(tired||nl<0)?'now':''}"><i>3</i><span><b>${prac?prac[0]:'Pratiquer'}</b><small>${prac?prac[1]:'Conversations et histoires se débloquent avec les leçons.'}</small></span></div>
+   ${btn}</section>
+   <div class="kpis"><div class="kpi"><b>${learned().length}</b><small>mots appris</small></div><div class="kpi g"><b>${learned().filter(id=>st.srs[id][0]>=4).length}</b><small>mots solides</small></div><div class="kpi r"><b>${learned().filter(id=>st.srs[id][1]===today()+1).length}</b><small>à revoir demain</small></div></div>
+   <h3>Le parcours</h3><p class="sub">${done} leçon${done>1?'s':''} sur ${L.length}. Chaque leçon se débloque quand la précédente est faite.</p>
+   <div class="grid">${L.map((l,i)=>{const c=st.comp[i],u=unlocked(i),nx=i===nl;return `<button class="lc${c?' done':''}${nx?' next':''}" ${u?'':'disabled'} data-${c?'view':'lesson'}="${i}"><span class="n">${c?'✓':i+1}</span><span><b>${l.t}</b><small>${l.s} · ${l.w.length} mots</small><small>${c?'Faite · touche pour revoir les mots':nx?'C\'est la prochaine':u?'Disponible':'Après la leçon '+i}</small></span></button>`}).join('')}</div>
+   <details><summary>La méthode, et pourquoi elle marche</summary><ul>
+   <li><b>Se tester plutôt que relire.</b> Chercher le mot dans sa tête le fixe bien mieux que le revoir. C'est pour ça que chaque leçon finit par l'écriture de mémoire.</li>
+   <li><b>Espacer les révisions.</b> Revoir un mot demain, puis à 3 jours, 1 semaine, 2 semaines, 1 mois, au lieu de tout répéter le même jour. Un mot raté revient le lendemain.</li>
+   <li><b>Reconnaître d'abord, produire ensuite.</b> Les choix multiples donnent confiance, puis le rappel sans aide construit la capacité à parler.</li>
+   <li><b>Dire à voix haute.</b> Prononcer un mot le fait mieux retenir que le lire en silence.</li>
+   <li><b>Mélanger.</b> Les révisions mélangent les leçons, et les mots d'une leçon reviennent séparés par d'autres.</li>
+   <li><b>Des phrases toutes faites.</b> On apprend des blocs utiles (« Nie rozumiem », « Poproszę kawę ») qui rendent fluide plus vite que les mots isolés.</li>
+   <li><b>Équilibrer quatre piliers</b> (Paul Nation) : étudier (leçons, grammaire), comprendre (histoires à écouter), s'exprimer (conversations) et gagner en fluidité (série rapide).</li>
+   <li><b>La grammaire au bon moment.</b> Une règle courte, juste après avoir rencontré les phrases qui l'utilisent, puis tout de suite en pratique.</li>
+   <li><b>Des exercices qui évoluent.</b> Un mot fragile revient avec un indice, un mot moyen sans aide, un mot solide dans une phrase nouvelle.</li>
+   <li><b>Entraîner l'oreille.</b> Distinguer les sons proches (sz / ś, y / i) aide aussi à mieux les prononcer.</li></ul>
+   <p class="src">D'après Karpicke et Roediger (Science, 2008), une méta-analyse sur la répétition espacée (Educational Psychology Review, 2021), les travaux de Nakata sur le vocabulaire, MacLeod sur l'effet de production et la méta-analyse HVPT d'Uchihara et coll. (2025).</p></details>`;
+ }
+ else if(v.n==='lesson'){
+  const l=L[v.i];
+  app.innerHTML=`<button class="back" data-tab="today">‹ Aujourd'hui</button><h2>${l.t}</h2><p class="sub">${l.s}</p>${slowBtn()}<div class="words">${l.w.map((w,j)=>{const r=st.srs[v.i+'-'+j];return wc(w,r?strength(r[0])+`<div class="due">${inDays(r[1])}</div>`:'')}).join('')}</div><div class="sticky"><button class="btn red" data-lesson="${v.i}">Refaire la leçon</button></div>`;
+ }
+ else if(v.n==='words'){
+  const ids=learned();
+  app.innerHTML=`<h2>Mes mots</h2><p class="sub">${ids.length?`${ids.length} mots dans ta mémoire. Les barres vertes montrent leur solidité : elle monte à chaque bonne réponse et redescend quand tu oublies.`:'Termine ta première leçon et tes mots apparaîtront ici.'}</p>${ids.length?`<div class="row" style="justify-content:flex-start"><button class="btn red" data-act="free">Entraînement libre (10 mots fragiles)</button></div>${slowBtn()}<div class="words">${ids.sort((a,b)=>st.srs[a][0]-st.srs[b][0]).map(id=>{const r=st.srs[id];return wc(ITEMS[id].w,strength(r[0])+`<div class="due">${inDays(r[1])}</div>`)}).join('')}</div>`:`<button class="btn red" data-tab="today">Aller à la séance du jour</button>`}`;
+ }
+ else if(v.n==='talk'){
+  app.innerHTML=`<h2>Pratiquer</h2><p class="sub">Ce que tu as étudié, utilisé pour de vrai.</p>
+  <h3>Conversations</h3><p class="sub">Lis ce que tu veux dire, essaie de le dire à voix haute, puis choisis la bonne phrase.</p><div class="grid">${D.map((d,i)=>{const ok=st.comp[DREQ[i]];return `<button class="lc${st.dd[i]?' done':''}" data-dlg="${i}"><span class="n">${st.dd[i]?'✓':'C'}</span><span><b>${d.t}</b><small>${d.s}</small><small>${ok?'Tu as les mots pour la jouer':'Conseillée après la leçon '+(DREQ[i]+1)}</small></span></button>`}).join('')}</div>
+  <h3>Histoires à écouter</h3><p class="sub">Du polonais fait de mots que tu connais déjà. Écoute d'abord sans regarder la traduction.</p><div class="grid">${ST.map((x,i)=>{const ok=st.comp[x.req];return `<button class="lc${st.sd[i]?' done':''}" ${ok?'':'disabled'} data-story="${i}"><span class="n">${st.sd[i]?'✓':'H'}</span><span><b>${x.t}</b><small>${x.l.length} phrases · ${x.qs.length} questions</small><small>${ok?'Disponible':'Après la leçon '+(x.req+1)}</small></span></button>`}).join('')}</div>
+  <h3>Série rapide</h3><p class="sub">60 secondes, le plus de bonnes réponses possible, uniquement avec des mots que tu connais. C'est ce qui rend les mots automatiques.</p><div class="row" style="justify-content:flex-start"><button class="btn red" data-act="speed" ${learned().filter(id=>ITEMS[id].li>=0).length>=6?'':'disabled'}>Lancer la série (record : ${st.best||0})</button></div>`;
+ }
+ else if(v.n==='dlg'){
+  const d=D[v.d],k=v.k;
+  const bub=x=>`<button class="bub${x[0]==='m'?' me':''}" data-pl="${q(x[1])}"><div class="who">${x[0]==='m'?'Toi':d.who}</div><div class="pl">${x[1]}</div><div class="ph">${x[3]}</div><div class="fr">${x[2]}</div></button>`;
+  let h=`<button class="back" data-tab="talk">‹ Pratiquer</button><h2>${d.t}</h2>${d.tip?`<p class="tip">${d.tip}</p>`:''}${slowBtn()}<div class="chat">${d.l.slice(0,k).map(bub).join('')}</div>`;
+  const cur=d.l[k];
+  if(!cur){st.dd=st.dd||{};if(!st.dd[v.d]){st.dd[v.d]=1;save()}h+=`<div class="q"><small>Conversation terminée</small><div class="ask">Brawo !</div><div class="ph">BRA-vo</div><p>Rejoue-la demain en essayant de dire tes répliques avant de regarder les choix.</p><div class="row"><button class="btn red" data-dlg="${v.d}">Rejouer</button>${v.d<D.length-1?`<button class="btn blue" data-dlg="${v.d+1}">Suivante</button>`:''}</div></div>`}
+  else if(cur[0]==='m'){
+   const o=v.o||(v.o=sh([cur[1],...cur[4]]));
+   h+=`<div class="want"><small>À toi. Essaie d'abord de le dire à voix haute, puis choisis :</small><b>${cur[2]}</b></div><div class="opts">${o.map(x=>`<button class="opt" data-say="${q(x)}">${x}</button>`).join('')}</div>`;
+  }
+  app.innerHTML=h;
+  app.querySelector('.chat .bub:last-child')?.scrollIntoView({block:'nearest'});
+ }
+ else if(v.n==='story'){
+  const x=ST[v.i];
+  app.innerHTML=`<button class="back" data-tab="talk">‹ Pratiquer</button><h2>${x.t}</h2>${slowBtn('Touche une phrase pour la réécouter')}<div class="row" style="justify-content:flex-start;margin-top:4px"><button class="btn red" data-act="playall">Tout écouter</button><button class="btn" data-act="showfr">${v.fr?'Cacher':'Voir'} la traduction</button></div><div class="chat">${x.l.map((l,i)=>`<button class="bub" data-pl="${q(l[0])}" id="sl${i}"><div class="pl">${l[0]}</div><div class="ph">${l[2]}</div>${v.fr?`<div class="fr">${l[1]}</div>`:''}</button>`).join('')}</div>
+  <h3>As-tu compris ?</h3>${x.qs.map((qq,qi)=>{const r=v.ans[qi];return `<p style="font-weight:600;margin:14px 0 8px">${qq[0]}</p><div class="opts">${qq[1].map((o,oi)=>`<button class="opt${r!=null?(oi===qq[2]?' good':oi===r?' bad':''):''}" data-sq="${qi}" data-so="${oi}">${o}</button>`).join('')}</div>`}).join('')}
+  ${v.ans.filter(x=>x!=null).length===x.qs.length?`<div class="fb y">${v.ans.filter((a,i)=>a===x.qs[i][2]).length}/${x.qs.length} : ${v.ans.every((a,i)=>a===x.qs[i][2])?'tu as tout compris !':'réécoute l\'histoire demain, ça viendra.'}</div>`:''}`;
+ }
+ else if(v.n==='speed'){
+  const p=v.p,left=Math.max(0,Math.ceil((p.end-Date.now())/1000));
+  if(!left){
+   if(!p.fin){p.fin=1;if(p.sc>(st.best||0)){st.best=p.sc;p.rec=1}gain(p.sc);save()}
+   app.innerHTML=`<button class="back" data-tab="talk">‹ Pratiquer</button><div class="q"><small>Série rapide</small><div class="score">${p.sc}</div><p>bonnes réponses en 60 secondes${p.rec?' · nouveau record !':' · record : '+st.best}</p><div class="row"><button class="btn red" data-act="speed">Rejouer</button></div></div>`;return;
+  }
+  const w=ITEMS[p.cur].w;
+  app.innerHTML=`<button class="back" data-tab="talk">‹ Arrêter</button><div class="phase" style="font-size:17px"><b id="spT">${left} s</b><span>${p.sc} bonne${p.sc>1?'s':''} réponse${p.sc>1?'s':''}</span></div><div class="bar"><i id="spB" style="width:${left/60*100}%"></i></div><div class="q"><small>En polonais…</small><div class="ask fr">${w[1]}</div></div><div class="opts">${p.o.map((id,i)=>`<button class="opt" data-spa="${i}">${ITEMS[id].w[0]}</button>`).join('')}</div>`;
+ }
+ else if(v.n==='sounds'){
+  app.innerHTML=`<h2>Les sons du polonais</h2><p class="sub">Le polonais se lit comme il s'écrit : une fois ces lettres apprises, tu peux tout lire à voix haute.</p><div class="row" style="justify-content:flex-start"><button class="btn red" data-act="ear">Entraîne ton oreille</button></div><p class="tip">L'accent tombe presque toujours sur l'avant-dernière syllabe : dzię<b>KU</b>ję, do wi<b>DZE</b>nia. Toutes les lettres se prononcent, même le « e » final. Les sons doux (ś, ć, ź, dź, ń, et si, ci, zi, dzi, ni) se font avec un petit « i » glissé : DJIÈGN, CHIÈ-dèm, RA-jiè.</p><div class="snd">${S.map(s=>`<button class="sc" data-pl="${q(s[2].replace(/\s*\(.*\)/,''))}"><span class="l">${s[0]}</span><span><b>${s[1]}</b><span class="ex">${s[2]} · <span>${s[3]}</span></span></span></button>`).join('')}</div>`;
+ }
+ else if(v.n==='ear'){
+  const e=v.e,r=e.r[e.k];
+  if(e.k>=e.items.length){const sc=e.r.filter(x=>x&&x.ok).length;app.innerHTML=`<button class="back" data-tab="sounds">‹ Les sons</button><div class="q"><small>Ton oreille</small><div class="score">${sc}/${e.items.length}</div><p>Ces paires de sons sont celles qu'un Français confond le plus. Entraîne-toi un peu chaque jour : l'oreille progresse vite.</p><div class="row"><button class="btn red" data-act="ear">Recommencer</button></div></div>`;return}
+  const [a,b,x]=e.items[e.k],pa=P[a],pb=P[b];
+  app.innerHTML=`<button class="back" data-tab="sounds">‹ Les sons</button><div class="bar"><i style="width:${e.k/e.items.length*100}%"></i></div><div class="q"><small>Écoute : lequel des deux entends-tu ?</small><div class="row"><button class="btn red" data-pl="${q(P[x][0])}">Réécouter</button><button class="btn" id="slowSw2" data-act="earslow">Plus lentement</button></div></div><div class="ear">${[a,b].map(i=>`<button class="opt${r?(i===x?' good':i===r.p?' bad':''):''}" data-ear="${i}">${P[i][0]}</button>`).join('')}</div>${r?`<div class="fb ${r.ok?'y':'n'}">${pa[0]} (${pa[2]}) = ${pa[1]} · ${pb[0]} (${pb[2]}) = ${pb[1]}</div><div class="sticky"><button class="btn blue" data-act="earnext">Suivant</button></div>`:''}`;
+  if(!r)speak(P[x][0]);
+ }
+}
+
+let spTm;
+function nextSpeed(){const p=v.p,pool=p.pool;let id;do{id=pool[Math.random()*pool.length|0]}while(id===p.cur&&pool.length>1);p.cur=id;p.o=sh([id,...sh(pool.filter(x=>x!==id)).slice(0,3)]);if(v.n==='speed')render()}
+function startSpeed(){
+ const pool=learned().filter(id=>ITEMS[id].li>=0);if(pool.length<6)return;
+ const c0=pool[Math.random()*pool.length|0];
+ go({n:'speed',tab:'talk',p:{end:Date.now()+60000,sc:0,pool,cur:c0,o:sh([c0,...sh(pool.filter(x=>x!==c0)).slice(0,3)])}});
+ clearInterval(spTm);spTm=setInterval(()=>{if(v.n!=='speed'){clearInterval(spTm);return}const left=Math.max(0,Math.ceil((v.p.end-Date.now())/1000));if(!left){clearInterval(spTm);render();return}const e=$('spT'),b=$('spB');if(e)e.textContent=left+' s';if(b)b.style.width=left/60*100+'%'},250);
+}
+function go(nv){v=nv;v.typed='';render();window.scrollTo({top:Math.max(0,$('app').offsetTop-70),behavior:'auto'})}
+
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='ansForm')return;e.preventDefault();
+ const s=v.s,t=s.q[s.k],w=ITEMS[t.id].w,raw=$('recIn').value,a=norm(raw);
+ v.typed='';
+ const helped=(t.h||0)>(t.h0||0);
+ if(t.t==='frame'||t.t==='use'){
+  const c=cloze(t),b1=norm(c.ans),b2=norm(c.full);
+  if(!a){grade(false);t.msg='La bonne réponse : « '+c.ans+' ». Elle revient dans quelques instants.'}
+  else if(a===b1||a===b2){grade(true);t.msg=t.t==='frame'?(c.base&&c.base.split(' → ')[0]!==c.ans?'Exact : '+q(c.base.split(' → ')[0])+' → '+c.ans+'.':'Exact !'):'Parfait, tu l\'as réutilisé dans une nouvelle phrase !'}
+  else if(b1.length>4&&lev(a,b1)<=1){grade(true);t.msg='Presque parfait : une petite faute de lettre. Ça compte : '+c.ans+'.'}
+  else{grade(false);t.msg='Tu as écrit « '+q(raw)+' ». La bonne réponse : « '+c.ans+' ». Elle revient bientôt.'}
+  speak(c.full);render();return;
+ }
+ const b=norm(w[0]);
+ if(!a){grade(false);t.msg='Pas grave : regarde bien, ce mot revient dans quelques instants.'}
+ else if(a===b){grade(true,helped);t.msg=helped?'Juste, avec un indice. Il reviendra vite pour le consolider.':'Parfait, de mémoire !'}
+ else if(b.length>4&&lev(a,b)<=1){grade(true,helped);t.msg='Presque parfait : une petite faute de lettre. Compte comme juste.'}
+ else{grade(false);t.msg='Tu as écrit « '+q($('recIn').value)+' ». Pas grave : ce mot revient dans quelques instants.'}
+ speak(w[0]);render();
+});
+document.addEventListener('input',e=>{if(e.target.id==='recIn')v.typed=e.target.value});
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset,a=d.act;
+ if(t.id==='slowSw'){st.slow=!st.slow;save();t.setAttribute('aria-pressed',st.slow);return}
+ if(t.id==='wodSay'){if(wod.hid){wod.hid=false;drawWod()}speak(ITEMS[wod.id].w[0]);return}
+ if(t.id==='wodNext'){newWod();if(!wod.hid)speak(ITEMS[wod.id].w[0]);return}
+ if(d.tab){go({n:d.tab});return}
+ if(d.lesson!=null){startLesson(+d.lesson);return}
+ if(d.view!=null){go({n:'lesson',i:+d.view,tab:'today'});return}
+ if(d.gram!=null){startGram(+d.gram);return}
+ if(d.story!=null){go({n:'story',i:+d.story,tab:'talk',fr:false,ans:[]});return}
+ if(a==='speed'){startSpeed();return}
+ if(a==='showfr'&&v.n==='story'){v.fr=!v.fr;render();return}
+ if(a==='playall'&&v.n==='story'){const L2=ST[v.i].l;const run=i=>{if(i>=L2.length||v.n!=='story')return;document.querySelectorAll('.bub').forEach(b=>b.style.outline='');const el=$('sl'+i);if(el)el.style.outline='2px solid var(--gold)';speak(L2[i][0],()=>setTimeout(()=>run(i+1),600))};run(0);return}
+ if(d.sq!=null&&v.n==='story'){const qi=+d.sq;if(v.ans[qi]!=null)return;v.ans[qi]=+d.so;const x=ST[v.i];if(+d.so===x.qs[qi][2])gain(3);if(v.ans.filter(a=>a!=null).length===x.qs.length&&!st.sd[v.i]){st.sd[v.i]=1;gain(10)}save();const y=scrollY;render();scrollTo(0,y);return}
+ if(d.spa!=null&&v.n==='speed'){const p=v.p;if(Date.now()>=p.end)return;if(p.o[+d.spa]===p.cur){p.sc++;nextSpeed()}else{t.classList.add('bad','shake');setTimeout(nextSpeed,350);return}render();return}
+ if(a==='home'){go({n:'today'});return}
+ if(a==='review'){startReview();return}
+ if(a==='free'){startFree();return}
+ if(a==='quit'){go({n:v.s.m==='free'?'words':'today'});return}
+ if(v.n==='run'){
+  const s=v.s,cur=s.q[s.k];
+  if(a==='said'){cur.a=true;gain(2);s.k++;render();return}
+  if(a==='next'){s.k++;render();window.scrollTo({top:$('app').offsetTop-70});return}
+  if(a==='hint'){cur.h=(cur.h||0)+1;render();return}
+  if(a==='idk'){grade(false);const c=(cur.t==='frame'||cur.t==='use')?cloze(cur):null;cur.msg=c?'La bonne réponse : « '+c.ans+' ». Elle revient dans quelques instants.':'Pas grave : regarde bien, ce mot revient dans quelques instants.';speak(c?c.full:ITEMS[cur.id].w[0]);render();return}
+  if(a==='speakmode'){cur.sp=true;speak(ITEMS[cur.id].w[0]);render();return}
+  if(a==='spyes'||a==='spno'){const ok=a==='spyes';grade(ok,(cur.h||0)>(cur.h0||0));cur.msg=ok?'Bravo, dit de mémoire !':'Pas grave : répète-le deux fois à voix haute, il revient bientôt.';render();return}
+  if(d.ans!=null&&!cur.a){const o=opts(cur),ok=o[+d.ans]===cur.id;cur.pick=+d.ans;grade(ok);speak(ITEMS[cur.id].w[0]);render();return}
+ }
+ if(d.dlg!=null){go({n:'dlg',d:+d.dlg,k:0,tab:'talk'});advance();return}
+ if(d.say!=null&&v.n==='dlg'){
+  const cur=D[v.d].l[v.k];
+  if(d.say===cur[1]){speak(cur[1]);gain(5);v.k++;v.o=null;advance()}
+  else{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake','bad')}
+  return}
+ if(a==='ear'){const items=[];for(let i=0;i<10;i++){const p=(Math.random()*P.length/2|0)*2;items.push([p,p+1,p+(Math.random()<.5?0:1)])}go({n:'ear',tab:'sounds',e:{k:0,r:[],items}});return}
+ if(d.ear!=null&&v.n==='ear'){const e=v.e;if(e.r[e.k])return;const x=e.items[e.k][2],ok=+d.ear===x;e.r[e.k]={ok,p:+d.ear};if(ok)gain(3);render();return}
+ if(a==='earnext'){v.e.k++;render();return}
+ if(a==='earslow'&&v.n==='ear'){const was=st.slow;st.slow=true;speak(P[v.e.items[v.e.k][2]][0]);st.slow=was;return}
+ if(d.pl){speak(d.pl);return}
+});
+
+let tm;
+function advance(){
+ clearTimeout(tm);render();
+ const cur=D[v.d].l[v.k];
+ if(cur&&cur[0]==='o')tm=setTimeout(()=>{if(v.n!=='dlg')return;speak(cur[1]);v.k++;advance()},v.k?1400:300);
+}
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({v}));
+const start=data=>{if(data&&data.v&&data.v.n)v=data.v;if(v.n==='speed')v={n:'talk'};if(learned().length)newWod();else drawWod();render()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
